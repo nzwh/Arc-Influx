@@ -1,6 +1,6 @@
 interface MediaInterface {
   id: string;
-  author: UserInterface;
+  author_id: string;
   uploaded_at: Date;
 
   type: string;
@@ -11,6 +11,17 @@ interface UserInterface {
   id: string;
   is_admin: boolean;
   is_verified: boolean;
+
+  profile: ProfileInterface;
+
+  bookmarks?: PostBookmarkInterface[];
+  cart?: PostCartInterface[];
+  upvotes?: PostUpvoteInterface[];
+  downvotes?: PostDownvoteInterface[];
+}
+
+interface ProfileInterface {
+  id: string;
   joined_at: Date;
 
   username: string;
@@ -20,11 +31,6 @@ interface UserInterface {
 
   icon?: MediaInterface;
   banner?: MediaInterface;
-
-  bookmarks?: PostBookmarkInterface[];
-  cart?: PostCartInterface[];
-  upvotes?: PostUpvoteInterface[];
-  downvotes?: PostDownvoteInterface[];
 }
 
 interface CommunityInterface {
@@ -49,7 +55,7 @@ interface PostInterface {
   price?: number;
   title: string;
   description?: string;
-  condition?: boolean;
+  condition?: string;
 
   is_edited: boolean;
   edited_at?: Date;
@@ -58,10 +64,16 @@ interface PostInterface {
   range_min?: number;
   range_max?: number;
 
+  media: { media: MediaInterface }[];
+
   upvote_count: number;
   downvote_count: number;
-  cart_count: number;
   bookmark_count: number;
+  cart_count: number;
+  upvoted_by_me: boolean;
+  downvoted_by_me: boolean;
+  bookmarked_by_me: boolean;
+  carted_by_me: boolean;
 }
 
 interface PostUpvoteInterface {
@@ -98,6 +110,8 @@ interface CommentInterface {
 
   upvote_count: number;
   downvote_count: number;
+  upvoted_by_me: boolean;
+  downvoted_by_me: boolean;
 }
 
 interface CommentUpvoteInterface {
